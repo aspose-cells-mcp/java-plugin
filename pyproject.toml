@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adcs-cells-java-extractor"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Aspose.Cells for Java documentation and API extraction plugin"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+adcs-cells-java-extract = "adcs_cells_java.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

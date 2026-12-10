@@ -1,0 +1,27 @@
+{
+  "plugin_id": "aspose.cells.java",
+  "sources": {
+    "docs": {
+      "revision": "5174c3848 (aspose-cells-mcp/docs master; audited from a snapshot of english/java)",
+      "discovered": 1055,
+      "extracted": 1055,
+      "chunks": 1606,
+      "symbols": 0,
+      "warnings": {
+        "FRONT_MATTER_URL_OTHER_PLATFORM": 2,
+        "YAML_FRONT_MATTER_UNSUPPORTED_LINE": 35,
+        "UNCLOSED_CODE_FENCE": 2
+      }
+    },
+    "apiref": {
+      "revision": "0c59774bb4600a49a3de95445f2c43b0ba305e5e",
+      "discovered": 978,
+      "extracted": 978,
+      "chunks": 32774,
+      "symbols": 32233,
+      "warnings": {}
+    }
+  },
+  "errors": [],
+  "note": "9 Dec 2026, placeholder Gist cache (888/888 references present). Rerun with the real cache."
+}

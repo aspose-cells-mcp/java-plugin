@@ -1,0 +1,122 @@
+# Aspose.Cells for Java extractor: notes
+
+This package owns discovery, documentation and API Reference extraction,
+normalization, semantic chunking and structured API symbol extraction for
+**Aspose.Cells for Java** (`plugin_id: aspose.cells.java`, `language: java`). It
+started as a copy of the TeX/Java plugin (`aspose-tex-mcp/java-plugin`
+`78382fc`) and was adapted for the Cells corpus. Launcher: `python -I worker.py`;
+installed package: `python -I -m adcs_cells_java.worker`.
+
+## Source repositories
+
+| Source | Repository | Branch | Prefix | Canonical base |
+| --- | --- | --- | --- | --- |
+| docs | `aspose-cells-mcp/docs` | `master` | `english/java` | `https://docs.aspose.com/cells/java` |
+| apiref | `aspose-cells-mcp/reference` | `main` | `english/java` | `https://reference.aspose.com/cells/java` |
+
+- **Docs:** revision `5174c3848` (3 December 2026). 1,055 pages: developer
+  guide 620, plugins (legacy Jython/PHP/Python/Ruby bridges, Eclipse/IntelliJ/
+  Struts) 183, getting started 119, UI components (GridJs 92, GridWeb 17) 110,
+  showcases 11, FAQ 8, other 3.
+- **API Reference:** revision `0c59774` (7 December 2026). The `english/java`
+  tree was last regenerated for Aspose.Cells for Java 26.11 (12 November 2026).
+
+## Java API Reference model
+
+Same model as Words/Java and TeX/Java: one page per type under
+`english/java/<package>/<type>/_index.md`; one type row (kind from the leading
+declaration) plus one row per constructor, method or field overload with its
+own anchor (`#createCellArea-int-int-int-int-`) and signature. Chunks never span
+two members. Package and root pages are namespace documents without symbols.
+
+Corpus at `0c59774` (26.11): 3 packages, 978 pages, 974 types (952 classes,
+22 interfaces), 283 constructors, 27,397 methods, 3,579 fields; 32,233 symbol
+rows. Enum-like constant classes (`SaveFormat`, `FileFormatType`) are final
+classes whose constants are fields. 8,574 method rows are inherited
+`java.lang.Object` members; they are kept, as in the other Java plugins.
+
+| Package | Symbols |
+| --- | --- |
+| `com.aspose.cells` | 27,893 |
+| `com.aspose.gridweb` | 3,675 |
+| `com.aspose.gridjs` | 665 |
+
+### Cells-specific handling
+
+- **Oversized tables.** The package page `com.aspose.cells/_index.md` lists 838
+  types in one table (146 KB), and several GridWeb types have member tables of
+  about 33 KB. `chunking._split_oversized_table` splits a table unit larger than
+  the chunk budget into row batches, repeating the header row; the section
+  anchor is unchanged. The package page now yields 27 chunks instead of one
+  99.5 KB chunk.
+- **NUL bytes.** `togglebuttonactivexcontrol` and `radiobuttonactivexcontrol`
+  contain a raw NUL in example code where the Java source has the char literal
+  `'\0'` (tools treat the files as binary). The worker restores `'\0'` before
+  parsing.
+
+## Documentation
+
+- Front-matter `url` values are product-less (`/java/...`) and resolve under the
+  configured base, giving `https://docs.aspose.com/cells/java/...`.
+- Theme markup is resolved before parsing (`docs_extractor.theme_markup`):
+  - `{{< app/cells/assistant language="java" >}}` (741 pages) is the site's AI
+    assistant widget and is dropped;
+  - `{{< emoticons/tick >}}` (162) and `{{< emoticons/cross >}}` (4) become `✓`
+    and `✗`;
+  - `{{% alert %}}` (666) and `tabs`/`tab` are supported container shortcodes;
+  - `{{< highlight <lang> >}}` (651) becomes a fenced block. `csharp` blocks that
+    are evidently Java are relabelled `java`; genuine C# keeps its label.
+- Examples come from Gists: 907 embeds of 888 distinct files from
+  `aspose-cells-gists`; 905 embeds point to Gist
+  `5876dc77e47649b66bdb5deefb4b5639` (840 `.java`, 61 `.jsp`, 4 `.kt` files),
+  2 to `88c9872508ec3150c552eb5155edf06e`. Preparation clones each Gist once
+  without a working tree.
+- Remaining `{{` in chunk text is genuine smart-marker or template syntax
+  (`{{user.orders[0].price}}`), not Hugo markup.
+- Documentation paths reach 220 characters below `english/java`. On Windows,
+  discovery and Gist preparation use extended-length paths (`paths.py`), so
+  they work without `LongPathsEnabled`.
+
+### Upstream defects (reported, not changed)
+
+- `UI-Components/aspose-cells-gridjs/basics` declares `url: /net/...` (the page
+  is the .NET GridJs text) and
+  `plugins/aspose-cells-java-for-php/.../working-with-worksheets-in-php`
+  declares `url: /php/...`. They are cited where the site publishes them
+  (`/cells/net/...`, `/cells/php/...`) with `FRONT_MATTER_URL_OTHER_PLATFORM`.
+- `developer-guide/workbook-conversions/json` has no `url`; its URL is derived
+  from the path.
+- `developer-guide/workbook-conversions/html/enable-css-custom-properties-while-saving-to-html`
+  references Gist file `Examples-Java-HTML-·java` (malformed name).
+- `UI-Components/aspose-cells-gridjs/how-to-use-json-cache-feature` has
+  `ai_search_scope: cells_net`.
+- Two shapes pages end with a stray code fence (`UNCLOSED_CODE_FENCE`).
+- 35 GridJs pages use nested YAML `aliases:` lists
+  (`YAML_FRONT_MATTER_UNSUPPORTED_LINE`); aliases are not used for citations.
+- 115 `csharp` highlight blocks on Java pages, mainly
+  `migrating-from-earlier-versions-of-aspose-cells`.
+
+## Retrieval profile (serving only)
+
+`retrieval-profile.json` 1.0.0 has 17 rules covering conversion to PDF, HTML,
+images, CSV/text and JSON; load/save; formulas; charts; pivot tables;
+conditional formatting; smart markers; data import/export; styles; protection;
+data validation; rows and columns; tables and filters. Every preferred symbol
+exists in the 26.11 reference. No namespaces are excluded. The profile format
+has no down-ranking, so GridWeb/GridJs content is not demoted; rules simply
+prefer `com.aspose.cells` symbols.
+
+## Verification (9 December 2026)
+
+Unit tests: 28 pass (`python -m unittest discover -s tests`) on Linux, Python
+3.13. `scripts/audit_sources.py` with a placeholder Gist cache (all 888
+references present; real cache pending):
+
+| Source | Revision | Pages | Errors | Chunks | Symbols |
+| --- | --- | --- | --- | --- | --- |
+| docs `english/java` | `5174c3848` | 1,055 | 0 | 1,606 | 0 |
+| apiref `english/java` | `0c59774` (26.11) | 978 | 0 | 32,774 | 32,233 |
+
+Docs warnings: `YAML_FRONT_MATTER_UNSUPPORTED_LINE` 35,
+`FRONT_MATTER_URL_OTHER_PLATFORM` 2, `UNCLOSED_CODE_FENCE` 2. API warnings: none.
+Rerun with the real Gist cache; documentation chunk counts will change.

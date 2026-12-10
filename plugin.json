@@ -1,0 +1,38 @@
+{
+  "contract": "adcs.extraction.v1",
+  "plugin_id": "aspose.cells.java",
+  "version": "0.1.0",
+  "product_id": "aspose.cells",
+  "language": "java",
+  "title": "Aspose.Cells for Java",
+  "worker": [
+    "{python}",
+    "-I",
+    "{plugin_dir}/worker.py"
+  ],
+  "sources": {
+    "docs": {
+      "repo_id": "aspose.cells.java.docs",
+      "path": "sources/documentation",
+      "prefix": "english/java",
+      "layout": {
+        "layout_type": "doc_locale/programming_language/content"
+      },
+      "canonical_base_url": "https://docs.aspose.com/cells/java",
+      "url": "https://github.com/aspose-cells-mcp/docs.git",
+      "branch": "master"
+    },
+    "apiref": {
+      "repo_id": "aspose.cells.java.apiref",
+      "path": "sources/api-reference",
+      "prefix": "english/java",
+      "layout": {
+        "layout_type": "doc_locale/programming_language/namespace"
+      },
+      "canonical_base_url": "https://reference.aspose.com/cells/java",
+      "url": "https://github.com/aspose-cells-mcp/reference.git",
+      "branch": "main"
+    }
+  },
+  "retrieval_profile": "retrieval-profile.json"
+}
