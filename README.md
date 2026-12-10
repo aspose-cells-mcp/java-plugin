@@ -52,7 +52,7 @@ See [extraction notes](docs/extraction-notes.md) for details and handled upstrea
 
 GitHub Actions runs the offline regression suite and extraction example on Linux and Windows with Python 3.12 and 3.13. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks.
 
-The [extraction notes](docs/extraction-notes.md) record the full-source audit (1,055 documentation pages and 978 API pages, no errors). It does not establish deployed retrieval quality. Rerun the audit against prepared sources as described in the source preparation guide.
+The [extraction notes](docs/extraction-notes.md) record the full-source audit on Windows with the real Gist cache: 1,055 documentation pages (1,796 chunks; 881 of 888 Gist examples available) and 978 API pages (32,774 chunks, 32,233 symbols), no errors. It does not establish deployed retrieval quality. Rerun the audit against prepared sources as described in the source preparation guide.
 
 ## License and provenance
 

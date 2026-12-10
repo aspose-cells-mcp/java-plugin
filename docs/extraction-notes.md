@@ -108,15 +108,26 @@ prefer `com.aspose.cells` symbols.
 
 ## Verification (9 December 2026)
 
-Unit tests: 28 pass (`python -m unittest discover -s tests`) on Linux, Python
-3.13. `scripts/audit_sources.py` with a placeholder Gist cache (all 888
-references present; real cache pending):
+Unit tests: 28 pass (`python -m unittest discover -s tests`) on Linux and
+Windows 11 (Python 3.13). `scripts/audit_sources.py` on Windows with the real
+Gist cache (888 references: 881 downloaded, 7 unavailable upstream):
 
 | Source | Revision | Pages | Errors | Chunks | Symbols |
 | --- | --- | --- | --- | --- | --- |
-| docs `english/java` | `5174c3848` | 1,055 | 0 | 1,606 | 0 |
-| apiref `english/java` | `0c59774` (26.11) | 978 | 0 | 32,774 | 32,233 |
+| docs `english/java` | `5174c384` | 1,055 | 0 | 1,796 | 0 |
+| apiref `english/java` | `0c59774b` (26.11) | 978 | 0 | 32,774 | 32,233 |
 
 Docs warnings: `YAML_FRONT_MATTER_UNSUPPORTED_LINE` 35,
-`FRONT_MATTER_URL_OTHER_PLATFORM` 2, `UNCLOSED_CODE_FENCE` 2. API warnings: none.
-Rerun with the real Gist cache; documentation chunk counts will change.
+`GIST_EXAMPLE_UNAVAILABLE` 7, `FRONT_MATTER_URL_OTHER_PLATFORM` 2,
+`UNCLOSED_CODE_FENCE` 2. API warnings: none.
+
+Gist files referenced by the documentation but absent from the pinned Gist
+revisions (pages still extract, with a warning):
+
+- `5876dc77…/Examples-src-AsposeCellsExamples-Worksheets-ReadThreadedCommentCreatedTime-1.java`
+- `5876dc77…/Examples-src-main-java-com-aspose-cells-examples-articles-AddNamedRangeWithWorksheetScope-AddNamedRangeWithWorksheetScope.java`
+- `5876dc77…/Examples-src-main-java-com-aspose-cells-examples-files-utility-RenderUnicodeSupplementaryCharacterToPDF-1.java`
+- `5876dc77…/Examples-src-main-java-com-aspose-cells-examples-rows_columns-HidingRowsandColumns-HidingRowsandColumns.java`
+- `5876dc77…/Examples-src-main-java-com-aspose-cells-examples-rows_columns-UnhidingRowsandColumns-UnhidingRowsandColumns.java`
+- `88c98725…/Examples-Java-HTML-·java` (malformed name)
+- `88c98725…/Examples-java-HTML-DisableCss-1.java`

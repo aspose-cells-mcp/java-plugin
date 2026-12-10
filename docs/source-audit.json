@@ -1,15 +1,17 @@
 {
   "plugin_id": "aspose.cells.java",
+  "note": "9 Dec 2026, Windows 11, Python 3.13, real Gist cache (888 references: 881 downloaded, 7 unavailable upstream).",
   "sources": {
     "docs": {
-      "revision": "5174c3848 (aspose-cells-mcp/docs master; audited from a snapshot of english/java)",
+      "revision": "5174c38481fbc4d4b4f6d2fb790bfc6550145d09",
       "discovered": 1055,
       "extracted": 1055,
-      "chunks": 1606,
+      "chunks": 1796,
       "symbols": 0,
       "warnings": {
         "FRONT_MATTER_URL_OTHER_PLATFORM": 2,
         "YAML_FRONT_MATTER_UNSUPPORTED_LINE": 35,
+        "GIST_EXAMPLE_UNAVAILABLE": 7,
         "UNCLOSED_CODE_FENCE": 2
       }
     },
@@ -22,6 +24,5 @@
       "warnings": {}
     }
   },
-  "errors": [],
-  "note": "9 Dec 2026, placeholder Gist cache (888/888 references present). Rerun with the real cache."
+  "errors": []
 }

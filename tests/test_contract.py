@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -220,7 +221,11 @@ class ScopeAndUrlTest(unittest.TestCase):
 class DiscoveryTest(unittest.TestCase):
     def test_discovery_finds_pages_below_deep_documentation_paths(self):
         # Cells/Java documentation paths reach 220 characters below english/java.
-        with tempfile.TemporaryDirectory() as directory:
+        directory = tempfile.mkdtemp()
+        # shutil.rmtree on a plain path fails on Windows beyond MAX_PATH; remove
+        # the tree through its extended-length path instead.
+        self.addCleanup(shutil.rmtree, os_path(Path(directory)), True)
+        if True:
             root = Path(directory)
             deep = "english/java/" + "/".join(
                 ["working-with-cells-rows-and-columns-in-apache-poi-and-aspose-cells"] * 3
