@@ -15,10 +15,12 @@
         "xlsx",
         "xls",
         "workbook",
+        "worksheet",
         "spreadsheet",
         "convert",
         "save",
-        "export"
+        "export",
+        "render"
       ],
       "preferred_symbols": [
         "com.aspose.cells.Workbook.save",
@@ -34,11 +36,14 @@
       "any_terms": [
         "excel",
         "xlsx",
+        "xls",
         "workbook",
+        "worksheet",
         "spreadsheet",
         "convert",
         "save",
-        "export"
+        "export",
+        "render"
       ],
       "preferred_symbols": [
         "com.aspose.cells.Workbook.save",
@@ -47,20 +52,26 @@
     },
     {
       "rule_id": "excel-to-image",
+      "all_terms": [
+        "image"
+      ],
       "any_terms": [
-        "image",
-        "png",
-        "jpeg",
-        "jpg",
-        "tiff",
-        "svg",
-        "bmp"
+        "excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "worksheet",
+        "spreadsheet",
+        "convert",
+        "save",
+        "export",
+        "render"
       ],
       "exclude_terms": [
-        "chart",
         "insert",
+        "add",
         "picture",
-        "add"
+        "chart"
       ],
       "preferred_symbols": [
         "com.aspose.cells.SheetRender",
@@ -70,34 +81,39 @@
       ]
     },
     {
-      "rule_id": "load-and-save",
+      "rule_id": "excel-to-png",
+      "all_terms": [
+        "png"
+      ],
       "any_terms": [
-        "open",
-        "load",
+        "excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "worksheet",
+        "spreadsheet",
+        "convert",
         "save",
-        "create"
+        "export",
+        "render"
       ],
       "exclude_terms": [
-        "pdf",
-        "html",
-        "image",
-        "csv",
-        "json"
+        "insert",
+        "add",
+        "picture",
+        "chart"
       ],
       "preferred_symbols": [
-        "com.aspose.cells.Workbook.Workbook",
-        "com.aspose.cells.Workbook.save",
-        "com.aspose.cells.LoadOptions",
-        "com.aspose.cells.SaveFormat"
+        "com.aspose.cells.SheetRender",
+        "com.aspose.cells.SheetRender.toImage",
+        "com.aspose.cells.ImageOrPrintOptions",
+        "com.aspose.cells.WorkbookRender.toImage"
       ]
     },
     {
       "rule_id": "csv-text",
-      "any_terms": [
-        "csv",
-        "tsv",
-        "txt",
-        "delimited"
+      "all_terms": [
+        "csv"
       ],
       "preferred_symbols": [
         "com.aspose.cells.TxtLoadOptions",
@@ -117,13 +133,9 @@
       ]
     },
     {
-      "rule_id": "formulas",
-      "any_terms": [
-        "formula",
-        "formulas",
-        "calculate",
-        "calculation",
-        "recalculate"
+      "rule_id": "formula",
+      "all_terms": [
+        "formula"
       ],
       "preferred_symbols": [
         "com.aspose.cells.Cell.setFormula",
@@ -132,11 +144,30 @@
       ]
     },
     {
-      "rule_id": "charts",
-      "any_terms": [
-        "chart",
-        "charts",
-        "graph"
+      "rule_id": "formulas",
+      "all_terms": [
+        "formulas"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Cell.setFormula",
+        "com.aspose.cells.Workbook.calculateFormula",
+        "com.aspose.cells.CalculationOptions"
+      ]
+    },
+    {
+      "rule_id": "calculate",
+      "all_terms": [
+        "calculate"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Workbook.calculateFormula",
+        "com.aspose.cells.CalculationOptions"
+      ]
+    },
+    {
+      "rule_id": "chart",
+      "all_terms": [
+        "chart"
       ],
       "exclude_terms": [
         "pivot"
@@ -149,17 +180,30 @@
       ]
     },
     {
-      "rule_id": "pivot-tables",
-      "any_terms": [
-        "pivot",
-        "pivottable"
+      "rule_id": "charts",
+      "all_terms": [
+        "charts"
+      ],
+      "exclude_terms": [
+        "pivot"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.ChartCollection.add",
+        "com.aspose.cells.Chart",
+        "com.aspose.cells.SeriesCollection.add",
+        "com.aspose.cells.ChartType"
+      ]
+    },
+    {
+      "rule_id": "pivot-table",
+      "all_terms": [
+        "pivot"
       ],
       "preferred_symbols": [
         "com.aspose.cells.PivotTableCollection.add",
         "com.aspose.cells.PivotTable",
         "com.aspose.cells.PivotTable.addFieldToArea",
-        "com.aspose.cells.PivotTable.refreshData",
-        "com.aspose.cells.PivotTable.calculateData"
+        "com.aspose.cells.PivotTable.refreshData"
       ]
     },
     {
@@ -176,12 +220,12 @@
     },
     {
       "rule_id": "smart-markers",
+      "all_terms": [
+        "smart"
+      ],
       "any_terms": [
-        "smart",
         "marker",
-        "markers",
-        "designer",
-        "template"
+        "markers"
       ],
       "preferred_symbols": [
         "com.aspose.cells.WorkbookDesigner",
@@ -190,13 +234,34 @@
       ]
     },
     {
-      "rule_id": "import-export-data",
+      "rule_id": "import-data",
+      "all_terms": [
+        "import"
+      ],
+      "exclude_terms": [
+        "pdf",
+        "html",
+        "csv",
+        "json"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Cells.importArray",
+        "com.aspose.cells.Cells.importData",
+        "com.aspose.cells.Cells.importResultSet",
+        "com.aspose.cells.ImportTableOptions"
+      ]
+    },
+    {
+      "rule_id": "export-data",
+      "all_terms": [
+        "export"
+      ],
       "any_terms": [
-        "import",
-        "export",
-        "resultset",
         "array",
-        "datatable"
+        "datatable",
+        "data",
+        "range",
+        "cells"
       ],
       "exclude_terms": [
         "pdf",
@@ -206,23 +271,13 @@
         "json"
       ],
       "preferred_symbols": [
-        "com.aspose.cells.Cells.importArray",
-        "com.aspose.cells.Cells.importData",
-        "com.aspose.cells.Cells.importResultSet",
-        "com.aspose.cells.Cells.exportArray",
-        "com.aspose.cells.ImportTableOptions"
+        "com.aspose.cells.Cells.exportArray"
       ]
     },
     {
-      "rule_id": "cell-styles",
-      "any_terms": [
-        "style",
-        "format",
-        "formatting",
-        "font",
-        "color",
-        "border",
-        "fill"
+      "rule_id": "cell-style",
+      "all_terms": [
+        "style"
       ],
       "exclude_terms": [
         "conditional",
@@ -236,28 +291,56 @@
       ]
     },
     {
-      "rule_id": "protection",
-      "any_terms": [
-        "protect",
-        "protection",
-        "password",
-        "encrypt",
-        "unprotect"
+      "rule_id": "font",
+      "all_terms": [
+        "font"
+      ],
+      "exclude_terms": [
+        "chart",
+        "pdf"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Font",
+        "com.aspose.cells.Cell.setStyle",
+        "com.aspose.cells.Style"
+      ]
+    },
+    {
+      "rule_id": "protect",
+      "all_terms": [
+        "protect"
       ],
       "preferred_symbols": [
         "com.aspose.cells.Worksheet.protect",
         "com.aspose.cells.Workbook.protect",
+        "com.aspose.cells.WorkbookSettings.setPassword"
+      ]
+    },
+    {
+      "rule_id": "password",
+      "all_terms": [
+        "password"
+      ],
+      "preferred_symbols": [
         "com.aspose.cells.WorkbookSettings.setPassword",
+        "com.aspose.cells.Workbook.protect",
+        "com.aspose.cells.Worksheet.protect"
+      ]
+    },
+    {
+      "rule_id": "unprotect",
+      "all_terms": [
+        "unprotect"
+      ],
+      "preferred_symbols": [
         "com.aspose.cells.Worksheet.unprotect",
         "com.aspose.cells.Workbook.unprotect"
       ]
     },
     {
       "rule_id": "data-validation",
-      "any_terms": [
-        "validation",
-        "dropdown",
-        "validate"
+      "all_terms": [
+        "validation"
       ],
       "preferred_symbols": [
         "com.aspose.cells.ValidationCollection.add",
@@ -266,43 +349,171 @@
       ]
     },
     {
-      "rule_id": "rows-and-columns",
-      "any_terms": [
-        "row",
-        "rows",
-        "column",
-        "columns",
+      "rule_id": "autofit",
+      "all_terms": [
         "autofit"
       ],
-      "exclude_terms": [
-        "pivot",
-        "chart"
-      ],
       "preferred_symbols": [
-        "com.aspose.cells.Cells.insertRows",
-        "com.aspose.cells.Cells.deleteRows",
-        "com.aspose.cells.Cells.insertColumns",
-        "com.aspose.cells.Cells.deleteColumns",
         "com.aspose.cells.Worksheet.autoFitColumns",
         "com.aspose.cells.Worksheet.autoFitRows"
       ]
     },
     {
-      "rule_id": "tables-and-filters",
+      "rule_id": "insert-rows-columns",
+      "all_terms": [
+        "insert"
+      ],
       "any_terms": [
-        "table",
-        "listobject",
-        "filter",
-        "autofilter"
+        "row",
+        "rows",
+        "column",
+        "columns"
       ],
       "exclude_terms": [
-        "pivot"
+        "pivot",
+        "chart",
+        "picture",
+        "image",
+        "comment"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Cells.insertRows",
+        "com.aspose.cells.Cells.insertColumns"
+      ]
+    },
+    {
+      "rule_id": "delete-rows-columns",
+      "all_terms": [
+        "delete"
+      ],
+      "any_terms": [
+        "row",
+        "rows",
+        "column",
+        "columns"
+      ],
+      "exclude_terms": [
+        "pivot",
+        "chart",
+        "picture",
+        "image",
+        "comment"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Cells.deleteRows",
+        "com.aspose.cells.Cells.deleteColumns"
+      ]
+    },
+    {
+      "rule_id": "table",
+      "all_terms": [
+        "table"
+      ],
+      "exclude_terms": [
+        "pivot",
+        "html"
       ],
       "preferred_symbols": [
         "com.aspose.cells.ListObjectCollection.add",
-        "com.aspose.cells.ListObject",
+        "com.aspose.cells.ListObject"
+      ]
+    },
+    {
+      "rule_id": "filter",
+      "all_terms": [
+        "filter"
+      ],
+      "preferred_symbols": [
         "com.aspose.cells.AutoFilter",
         "com.aspose.cells.AutoFilter.filter"
+      ]
+    },
+    {
+      "rule_id": "open-workbook",
+      "all_terms": [
+        "open"
+      ],
+      "any_terms": [
+        "excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "spreadsheet",
+        "file"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Workbook.Workbook",
+        "com.aspose.cells.LoadOptions"
+      ]
+    },
+    {
+      "rule_id": "load-workbook",
+      "all_terms": [
+        "load"
+      ],
+      "any_terms": [
+        "excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "spreadsheet",
+        "file"
+      ],
+      "exclude_terms": [
+        "json",
+        "csv"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Workbook.Workbook",
+        "com.aspose.cells.LoadOptions"
+      ]
+    },
+    {
+      "rule_id": "save-workbook",
+      "all_terms": [
+        "save"
+      ],
+      "any_terms": [
+        "excel",
+        "xlsx",
+        "xls",
+        "workbook",
+        "spreadsheet",
+        "file"
+      ],
+      "exclude_terms": [
+        "pdf",
+        "html",
+        "image",
+        "png",
+        "csv",
+        "json"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Workbook.save",
+        "com.aspose.cells.SaveFormat"
+      ]
+    },
+    {
+      "rule_id": "create-workbook",
+      "all_terms": [
+        "create"
+      ],
+      "any_terms": [
+        "workbook",
+        "excel",
+        "spreadsheet",
+        "xlsx"
+      ],
+      "exclude_terms": [
+        "chart",
+        "pivot",
+        "table"
+      ],
+      "preferred_symbols": [
+        "com.aspose.cells.Workbook.Workbook",
+        "com.aspose.cells.Workbook.save",
+        "com.aspose.cells.Workbook.getWorksheets"
       ]
     }
   ],

@@ -98,17 +98,17 @@ classes whose constants are fields. 8,574 method rows are inherited
 
 ## Retrieval profile (serving only)
 
-`retrieval-profile.json` 1.0.0 has 17 rules covering conversion to PDF, HTML,
-images, CSV/text and JSON; load/save; formulas; charts; pivot tables;
+`retrieval-profile.json` 1.0.0 has 31 rules covering conversion to PDF, HTML,
+images (PNG), CSV/text and JSON; open/load/save/create; formulas and calculation; charts; pivot tables;
 conditional formatting; smart markers; data import/export; styles; protection;
-data validation; rows and columns; tables and filters. Every preferred symbol
+data validation; autofit and row/column insert/delete; tables and filters. Rules fit the engine model (at least one `all_terms` entry, at most 4 preferred symbols; checked by `RetrievalProfileTest`). Every preferred symbol
 exists in the 26.11 reference. No namespaces are excluded. The profile format
 has no down-ranking, so GridWeb/GridJs content is not demoted; rules simply
 prefer `com.aspose.cells` symbols.
 
 ## Verification (9 December 2026)
 
-Unit tests: 28 pass (`python -m unittest discover -s tests`) on Linux and
+Unit tests: 29 pass (`python -m unittest discover -s tests`) on Linux and
 Windows 11 (Python 3.13). `scripts/audit_sources.py` on Windows with the real
 Gist cache (888 references: 881 downloaded, 7 unavailable upstream):
 

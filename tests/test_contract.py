@@ -253,3 +253,37 @@ class DiscoveryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetrievalProfileTest(unittest.TestCase):
+    """Mirrors the engine's RetrievalProfile/RetrievalRule limits (adcs.retrieval.profiles)."""
+
+    def test_profile_fits_engine_model(self):
+        import re
+
+        def words(value):
+            value = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", value)
+            return set(re.findall(r"[a-z0-9]+", value.casefold()))
+
+        profile = json.loads((PLUGIN / "retrieval-profile.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(profile), {"schema_version", "profile_id", "version", "product_id",
+                                        "language", "rules", "excluded_namespaces"})
+        self.assertEqual((profile["product_id"], profile["language"]),
+                         (MANIFEST["product_id"], MANIFEST["language"]))
+        rules = profile["rules"]
+        self.assertLessEqual(len(rules), 32)
+        self.assertEqual(len({r["rule_id"] for r in rules}), len(rules))
+        allowed = {"rule_id", "all_terms", "any_terms", "any_phrases", "exclude_terms",
+                   "preferred_symbols"}
+        for rule in rules:
+            with self.subTest(rule=rule["rule_id"]):
+                self.assertLessEqual(set(rule), allowed)
+                self.assertTrue(1 <= len(rule["all_terms"]) <= 12)
+                self.assertLessEqual(len(rule.get("any_terms", [])), 12)
+                self.assertLessEqual(len(rule.get("exclude_terms", [])), 30)
+                self.assertTrue(1 <= len(rule["preferred_symbols"]) <= 4)
+                for term in [*rule["all_terms"], *rule.get("any_terms", []),
+                             *rule.get("exclude_terms", [])]:
+                    self.assertTrue(words(term), term)
+                for symbol in rule["preferred_symbols"]:
+                    self.assertTrue(symbol.startswith("com.aspose.cells."), symbol)
