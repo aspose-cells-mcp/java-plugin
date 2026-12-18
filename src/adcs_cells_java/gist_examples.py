@@ -64,6 +64,13 @@ UNAVAILABLE_MARKER = "<!-- adcs:gist-unavailable {key} -->"
 UNAVAILABLE_RE = re.compile(r"^<!-- adcs:gist-unavailable (\S+) -->$", re.M)
 
 
+# Upstream Gists sometimes keep an older or misspelled file name. A verified
+# alias is used only when the documented name is absent from that Gist
+# revision; the cache records the file actually read (``source_filename``).
+# Same approach as the Cells/.NET plugin (aspose-cells-mcp/net-plugin cbacd15).
+FILENAME_ALIASES: dict[str, dict[str, str]] = {}
+
+
 def validated_entry(entry: dict) -> str | None:
     """Return code, or None for an example recorded as absent upstream."""
     if entry.get("unavailable") is True:
@@ -149,7 +156,11 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
                 if meta.split()[1] == "blob":
                     blobs[name] = meta.split()[2]
             for reference in (ref for ref in pending if ref[1] == gist_id):
-                if reference[2] not in blobs:
+                filename = reference[2]
+                alias = FILENAME_ALIASES.get(gist_id, {}).get(filename)
+                if filename not in blobs and alias in blobs:
+                    filename = alias
+                if filename not in blobs:
                     # Upstream documentation references a file the Gist does not
                     # contain. Record that fact with its revision as evidence.
                     cache["examples"][key(reference)] = {
@@ -161,7 +172,7 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
                     unavailable.append(key(reference))
                     continue
                 code = subprocess.check_output(
-                    ["git", "-C", str(checkout), "cat-file", "blob", blobs[reference[2]]],
+                    ["git", "-C", str(checkout), "cat-file", "blob", blobs[filename]],
                     timeout=30,
                 ).decode("utf-8-sig")
                 entry = {
@@ -169,6 +180,8 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
                     "sha256": hashlib.sha256(code.encode()).hexdigest(),
                     "source_url": f"https://gist.github.com/{reference[0]}/{gist_id}/{revision}",
                 }
+                if filename != reference[2]:
+                    entry["source_filename"] = filename
                 checked_code(entry)
                 cache["examples"][key(reference)] = entry
     # Write only after every referenced file has been fetched and validated.

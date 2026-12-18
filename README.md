@@ -39,7 +39,7 @@ The plugin does not launch an MCP server or publish data on its own. Source conf
 ## Java specifics
 
 - One API page per type: one type row plus one row per constructor, method or field overload with its own anchor and signature. Chunks carry the member anchor and never span two members.
-- The reference covers three packages: `com.aspose.cells` (spreadsheet API), `com.aspose.gridweb` and `com.aspose.gridjs` (web grid components). Enum-like constant classes (`SaveFormat`) expose their constants as fields. Inherited `java.lang.Object` members are kept, as in the other Java plugins.
+- The reference covers three packages: `com.aspose.cells` (spreadsheet API), `com.aspose.gridweb` and `com.aspose.gridjs` (web grid components). The web grid packages are extracted but excluded at retrieval time, as the Cells/.NET plugin excludes its grid and LowCode namespaces. Enum-like constant classes (`SaveFormat`) expose their constants as fields. Inherited `java.lang.Object` members are kept, as in the other Java plugins.
 - Tables larger than one chunk (the 838-type package page, GridWeb member tables) are split into row batches that repeat the header.
 - Two upstream pages contain a raw NUL byte where the Java source has `'\0'`; the literal is restored.
 - Cells documentation theme markup is resolved: `{{< app/cells/assistant >}}` is dropped, `{{< emoticons/tick >}}` / `cross` become ✓ / ✗, and `alert`, `highlight` and `tabs` are handled.
@@ -52,7 +52,7 @@ See [extraction notes](docs/extraction-notes.md) for details and handled upstrea
 
 GitHub Actions runs the offline regression suite and extraction example on Linux and Windows with Python 3.12 and 3.13. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks.
 
-The [extraction notes](docs/extraction-notes.md) record the full-source audit on Windows with the real Gist cache: 1,055 documentation pages (1,796 chunks; 881 of 888 Gist examples available) and 978 API pages (32,774 chunks, 32,233 symbols), no errors. It does not establish deployed retrieval quality. Rerun the audit against prepared sources as described in the source preparation guide.
+The [extraction notes](docs/extraction-notes.md) record the full-source audits: 26.11 on Windows with the real Gist cache (1,055 documentation pages, 978 API pages, no errors) and 26.12 (1,059 documentation pages, 992 API pages, 32,743 symbols, no errors). It does not establish deployed retrieval quality. Rerun the audit against prepared sources as described in the source preparation guide.
 
 ## License and provenance
 

@@ -156,6 +156,39 @@ builder.insertHtml("<h2>Heading inside code</h2>");
         self.assertEqual(cached["revision"], "b" * 40)
         self.assertEqual(gist_examples.checked_code(cached), CODE)
 
+    def test_verified_alias_is_used_only_when_the_documented_name_is_absent(self):
+        (self.root / "page.md").write_text(SHORTCODE, encoding="utf-8")
+        misspelled = HELLO.replace("ExtractThemeData.java", "ExtractThemData.java")
+        aliases = {GIST_ID: {HELLO: misspelled}}
+        with patch.dict(gist_examples.FILENAME_ALIASES, aliases), patch.object(
+            gist_examples.subprocess, "run"
+        ), patch.object(
+            gist_examples.subprocess, "check_output", side_effect=[
+                "b" * 40 + "\n", f"100644 blob {'c' * 40}\t{misspelled}\0".encode(), CODE.encode(),
+            ]
+        ):
+            report = gist_examples.prepare(self.root, self.cache, refresh=True)
+        self.assertEqual(report["unavailable"], [])
+        entry = json.loads(self.cache.read_text(encoding="utf-8"))["examples"][
+            f"{OWNER}/{GIST_ID}/{HELLO}"]
+        self.assertEqual(entry["source_filename"], misspelled)
+        self.assertEqual(gist_examples.checked_code(entry), CODE)
+        # The documented name wins when the Gist has it.
+        with patch.dict(gist_examples.FILENAME_ALIASES, aliases), patch.object(
+            gist_examples.subprocess, "run"
+        ), patch.object(
+            gist_examples.subprocess, "check_output", side_effect=[
+                "b" * 40 + "\n",
+                (f"100644 blob {'c' * 40}\t{HELLO}\0" f"100644 blob {'d' * 40}\t{misspelled}\0").encode(),
+                CODE.encode(),
+            ]
+        ) as output:
+            gist_examples.prepare(self.root, self.cache, refresh=True)
+        self.assertIn("c" * 40, output.call_args_list[-1].args[0])
+        entry = json.loads(self.cache.read_text(encoding="utf-8"))["examples"][
+            f"{OWNER}/{GIST_ID}/{HELLO}"]
+        self.assertNotIn("source_filename", entry)
+
     def test_failed_download_preserves_previous_cache(self):
         original = self.cache.read_bytes()
         (self.root / "page.md").write_text(SHORTCODE, encoding="utf-8")

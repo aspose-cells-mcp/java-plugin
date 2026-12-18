@@ -287,3 +287,20 @@ class RetrievalProfileTest(unittest.TestCase):
                     self.assertTrue(words(term), term)
                 for symbol in rule["preferred_symbols"]:
                     self.assertTrue(symbol.startswith("com.aspose.cells."), symbol)
+
+    def test_web_grid_packages_are_excluded_at_retrieval_as_in_cells_net(self):
+        profile = json.loads((PLUGIN / "retrieval-profile.json").read_text(encoding="utf-8"))
+        excluded = profile["excluded_namespaces"]
+        self.assertEqual(excluded, ["com.aspose.gridweb", "com.aspose.gridjs"])
+
+        def allows(fqn):
+            return not any(fqn.casefold() == ns.casefold()
+                           or fqn.casefold().startswith(ns.casefold() + ".") for ns in excluded)
+
+        self.assertTrue(allows("com.aspose.cells.Workbook.save"))
+        self.assertFalse(allows("com.aspose.gridweb.GridWeb"))
+        self.assertFalse(allows("com.aspose.gridjs.Config.setLang"))
+        for rule in profile["rules"]:
+            for symbol in rule["preferred_symbols"]:
+                self.assertTrue(allows(symbol), symbol)
+

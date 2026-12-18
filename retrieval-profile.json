@@ -517,5 +517,8 @@
       ]
     }
   ],
-  "excluded_namespaces": []
+  "excluded_namespaces": [
+    "com.aspose.gridweb",
+    "com.aspose.gridjs"
+  ]
 }
