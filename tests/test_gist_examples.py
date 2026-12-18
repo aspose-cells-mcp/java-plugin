@@ -189,6 +189,37 @@ builder.insertHtml("<h2>Heading inside code</h2>");
             f"{OWNER}/{GIST_ID}/{HELLO}"]
         self.assertNotIn("source_filename", entry)
 
+    def test_unavailable_entry_is_retried_when_an_alias_is_added(self):
+        (self.root / "page.md").write_text(SHORTCODE, encoding="utf-8")
+        with patch.object(gist_examples.subprocess, "run"), patch.object(
+            gist_examples.subprocess, "check_output", side_effect=[
+                "b" * 40 + "\n", f"100644 blob {'c' * 40}\tOther.java\0".encode(),
+            ]
+        ):
+            self.assertEqual(len(gist_examples.prepare(self.root, self.cache, refresh=True)["unavailable"]), 1)
+        with patch.object(gist_examples.subprocess, "run") as run:
+            gist_examples.prepare(self.root, self.cache)
+        run.assert_not_called()  # no alias yet: the recorded fact is reused offline
+        with patch.dict(gist_examples.FILENAME_ALIASES, {GIST_ID: {HELLO: "Other.java"}}), patch.object(
+            gist_examples.subprocess, "run"
+        ) as run, patch.object(
+            gist_examples.subprocess, "check_output", side_effect=[
+                "b" * 40 + "\n", f"100644 blob {'c' * 40}\tOther.java\0".encode(), CODE.encode(),
+            ]
+        ):
+            report = gist_examples.prepare(self.root, self.cache)
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(report["unavailable"], [])
+        entry = json.loads(self.cache.read_text(encoding="utf-8"))["examples"][f"{OWNER}/{GIST_ID}/{HELLO}"]
+        self.assertEqual(entry["source_filename"], "Other.java")
+
+    def test_alias_table_maps_within_one_gist_to_a_different_java_name(self):
+        for gist_id, aliases in gist_examples.FILENAME_ALIASES.items():
+            self.assertRegex(gist_id, r"^[0-9a-f]{32}$")
+            for documented, actual in aliases.items():
+                self.assertNotEqual(documented, actual)
+                self.assertTrue(documented.endswith(".java") and actual.endswith(".java"))
+
     def test_failed_download_preserves_previous_cache(self):
         original = self.cache.read_bytes()
         (self.root / "page.md").write_text(SHORTCODE, encoding="utf-8")

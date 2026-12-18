@@ -68,7 +68,25 @@ UNAVAILABLE_RE = re.compile(r"^<!-- adcs:gist-unavailable (\S+) -->$", re.M)
 # alias is used only when the documented name is absent from that Gist
 # revision; the cache records the file actually read (``source_filename``).
 # Same approach as the Cells/.NET plugin (aspose-cells-mcp/net-plugin cbacd15).
-FILENAME_ALIASES: dict[str, dict[str, str]] = {}
+FILENAME_ALIASES: dict[str, dict[str, str]] = {
+    # Checked by content on 18 Dec 2026 (Gist revision as cloned that day).
+    "5876dc77e47649b66bdb5deefb4b5639": {
+        # "Supplimentary" spelling upstream; same example (load, save as PDF).
+        "Examples-src-main-java-com-aspose-cells-examples-files-utility-RenderUnicodeSupplementaryCharacterToPDF-1.java":
+            "Examples-src-main-java-com-aspose-cells-examples-files-utility-RenderUnicodeSupplimentaryCharacterToPDF-1.java",
+        # "rows_cloumns" folder spelling upstream; hideRow/hideColumn.
+        "Examples-src-main-java-com-aspose-cells-examples-rows_columns-HidingRowsandColumns-HidingRowsandColumns.java":
+            "Examples-src-main-java-com-aspose-cells-examples-rows_cloumns-HidingRowsandColumns-HidingRowsandColumns.java",
+        # "rows_cloumns" folder spelling upstream; unhideRow/unhideColumn.
+        "Examples-src-main-java-com-aspose-cells-examples-rows_columns-UnhidingRowsandColumns-UnhidingRowsandColumns.java":
+            "Examples-src-main-java-com-aspose-cells-examples-rows_cloumns-UnhidingRowsandColumns-UnhidingRowsandColumns.java",
+        # The worksheet-scope folder holds a file named ...WorkbookScope.java whose code sets the
+        # worksheet-scoped name "Sheet1!local" (its comment is copied from the workbook example,
+        # which sets "workbookScope").
+        "Examples-src-main-java-com-aspose-cells-examples-articles-AddNamedRangeWithWorksheetScope-AddNamedRangeWithWorksheetScope.java":
+            "Examples-src-main-java-com-aspose-cells-examples-articles-AddNamedRangeWithWorksheetScope-AddNamedRangeWithWorkbookScope.java",
+    },
+}
 
 
 def validated_entry(entry: dict) -> str | None:
@@ -128,7 +146,11 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
     pending = []
     for reference in refs:
         existing = cache["examples"].get(key(reference))
-        if existing is not None and not refresh:
+        # A reference recorded as unavailable is retried once a verified alias exists for it,
+        # without refreshing (and re-pinning) the examples that are already cached.
+        retry = (existing is not None and existing.get("unavailable") is True
+                 and reference[2] in FILENAME_ALIASES.get(reference[1], {}))
+        if existing is not None and not refresh and not retry:
             validated_entry(existing)
         else:
             pending.append(reference)

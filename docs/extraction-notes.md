@@ -73,10 +73,26 @@ classes whose constants are fields. 8,574 method rows are inherited
   `5876dc77e47649b66bdb5deefb4b5639` (840 `.java`, 61 `.jsp`, 4 `.kt` files),
   2 to `88c9872508ec3150c552eb5155edf06e`. Preparation clones each Gist once
   without a working tree. When a documented file name is absent from a Gist
-  revision, a verified alias in `gist_examples.FILENAME_ALIASES` (empty until
-  checked) is used and recorded as `source_filename`, as in the Cells/.NET
-  plugin. `scripts/find_gist_aliases.py` lists candidate spellings for the
-  unavailable entries of a prepared cache.
+  revision, a verified alias in `gist_examples.FILENAME_ALIASES` is used and
+  recorded as `source_filename`, as in the Cells/.NET plugin; a cached
+  unavailable entry is retried once an alias exists, without re-pinning the
+  other examples. `scripts/find_gist_aliases.py` lists candidate spellings for
+  the unavailable entries of a prepared cache; each alias was checked by
+  reading the file (18 December 2026):
+  - `RenderUnicodeSupplementaryCharacterToPDF-1.java` →
+    `RenderUnicodeSupplimentaryCharacterToPDF-1.java` (misspelled upstream);
+  - `rows_columns-HidingRowsandColumns-…` and `rows_columns-UnhidingRowsandColumns-…`
+    → `rows_cloumns-…` (misspelled folder; `hideRow`/`hideColumn`,
+    `unhideRow`/`unhideColumn`);
+  - `AddNamedRangeWithWorksheetScope-AddNamedRangeWithWorksheetScope.java` →
+    `AddNamedRangeWithWorksheetScope-AddNamedRangeWithWorkbookScope.java`
+    (its code sets the worksheet-scoped name `Sheet1!local`; the comment is
+    copied from the workbook-scope example, which sets `workbookScope`).
+
+  Three references have no counterpart and stay unavailable:
+  `ReadThreadedCommentCreatedTime-1.java` (no similar file),
+  `Examples-java-HTML-DisableCss-1.java` (only the C# `.cs` version exists) and
+  `Examples-Java-HTML-·java` (malformed name).
 - Remaining `{{` in chunk text is genuine smart-marker or template syntax
   (`{{user.orders[0].price}}`), not Hugo markup.
 - Documentation paths reach 220 characters below `english/java`. On Windows,
